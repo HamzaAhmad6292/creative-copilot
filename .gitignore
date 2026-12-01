@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+data/
+frontend/node_modules/
+frontend/dist/
+tmp/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+output/
+# Keep the supplied recruitment brief local; publish the implementation only.
+AI Engineer Assignment.pdf
