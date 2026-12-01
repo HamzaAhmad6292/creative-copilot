@@ -1,0 +1,371 @@
+{
+  "provider": "demo",
+  "reference_date": "2026-12-02",
+  "timestamp": "2026-12-01T19:39:12.538549+00:00",
+  "passed": 10,
+  "total": 10,
+  "cost_usd": 0.0,
+  "results": [
+    {
+      "id": "brand_rules",
+      "question": "What are the main rules in the brand guide I uploaded?",
+      "passed": true,
+      "checks": {
+        "has_citations": true,
+        "citations_resolve": true,
+        "mentions_conversational": true,
+        "mentions_guarantee": true,
+        "mentions_superlative": true,
+        "mentions_call to action": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "sources",
+        "concepts": [
+          "conversational",
+          "guarantee",
+          "superlative",
+          "call to action"
+        ]
+      },
+      "answer": "brand-guide.txt - lines 1-18: Everyday Studio - Brand guide\n\nVoice and tone\nUse a conversational tone: warm, clear, and respectful. Speak directly to the reader.\nUse short sentences and practical examples. Avoid shouting and pressure tactics.\n\nClaims and honesty\nNever promise guaranteed results or a guaranteed time to results.\nAvoid unsupported superlatives such as \"the best in the world\" or \"the only product you need\".\nMake specific, supportable claims. Do not imply that one product works for everyone.\n\nCalls to action\nEvery ad should have one clear CTA, such as \"Shop now\" or \"Explore the collection\".\nThe CTA should describe what happens next and keep a friendly, helpful tone.\n\nCreative direction\nShow everyday situations and real use cases. Put the product benefit before hype.\nUse accessible, readable text and avoid excessive punctuation. [1]",
+      "ad_ids": [],
+      "trace_id": "b476ab08890844d09b10cb8eb154cba3",
+      "latency_ms": 527.33,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "roas_last_month",
+      "question": "Which five ads had the best ROAS last month?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0020_roas": true,
+        "AD-0020_ctr": true,
+        "AD-0020_cpp": true,
+        "AD-0019_roas": true,
+        "AD-0019_ctr": true,
+        "AD-0019_cpp": true,
+        "AD-0030_roas": true,
+        "AD-0030_ctr": true,
+        "AD-0030_cpp": true,
+        "AD-0029_roas": true,
+        "AD-0029_ctr": true,
+        "AD-0029_cpp": true,
+        "AD-0024_roas": true,
+        "AD-0024_ctr": true,
+        "AD-0024_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "roas",
+        "limit": 5,
+        "start": "2026-11-01",
+        "end": "2026-12-01",
+        "ad_ids": [
+          "AD-0020",
+          "AD-0019",
+          "AD-0030",
+          "AD-0029",
+          "AD-0024"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by ROAS. AD-0020, AD-0019, AD-0030, AD-0029, AD-0024.",
+      "ad_ids": [
+        "AD-0020",
+        "AD-0019",
+        "AD-0030",
+        "AD-0029",
+        "AD-0024"
+      ],
+      "trace_id": "9eafddf9f82d4b00bd820b958ec93510",
+      "latency_ms": 487.39,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "ctr_top_five",
+      "question": "Which five ads have the highest CTR?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0020_roas": true,
+        "AD-0020_ctr": true,
+        "AD-0020_cpp": true,
+        "AD-0021_roas": true,
+        "AD-0021_ctr": true,
+        "AD-0021_cpp": true,
+        "AD-0039_roas": true,
+        "AD-0039_ctr": true,
+        "AD-0039_cpp": true,
+        "AD-0010_roas": true,
+        "AD-0010_ctr": true,
+        "AD-0010_cpp": true,
+        "AD-0022_roas": true,
+        "AD-0022_ctr": true,
+        "AD-0022_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "ctr",
+        "limit": 5,
+        "ad_ids": [
+          "AD-0020",
+          "AD-0021",
+          "AD-0039",
+          "AD-0010",
+          "AD-0022"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by CTR. AD-0020, AD-0021, AD-0039, AD-0010, AD-0022.",
+      "ad_ids": [
+        "AD-0020",
+        "AD-0021",
+        "AD-0039",
+        "AD-0010",
+        "AD-0022"
+      ],
+      "trace_id": "150e834a5b4d489da027a79f63a6bb1c",
+      "latency_ms": 417.6,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "followup_cpp",
+      "question": "Of those five, which had the lowest cost per purchase?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0010_roas": true,
+        "AD-0010_ctr": true,
+        "AD-0010_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "cpp",
+        "limit": 1,
+        "ascending": true,
+        "scope": "ctr_top_five",
+        "restart_before": true,
+        "ad_ids": [
+          "AD-0010"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by CPP. AD-0010.",
+      "ad_ids": [
+        "AD-0010"
+      ],
+      "trace_id": "0dd16328b93a4d539b122111e14a9841",
+      "latency_ms": 399.57,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "top_spend",
+      "question": "Which three ads had the highest spend?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0009_roas": true,
+        "AD-0009_ctr": true,
+        "AD-0009_cpp": true,
+        "AD-0018_roas": true,
+        "AD-0018_ctr": true,
+        "AD-0018_cpp": true,
+        "AD-0027_roas": true,
+        "AD-0027_ctr": true,
+        "AD-0027_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "spend",
+        "limit": 3,
+        "ad_ids": [
+          "AD-0009",
+          "AD-0018",
+          "AD-0027"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by SPEND. AD-0009, AD-0018, AD-0027.",
+      "ad_ids": [
+        "AD-0009",
+        "AD-0018",
+        "AD-0027"
+      ],
+      "trace_id": "ffe74d2f94794201aa858d8855989e65",
+      "latency_ms": 383.03,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "top_revenue",
+      "question": "Which three ads had the highest revenue?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0010_roas": true,
+        "AD-0010_ctr": true,
+        "AD-0010_cpp": true,
+        "AD-0046_roas": true,
+        "AD-0046_ctr": true,
+        "AD-0046_cpp": true,
+        "AD-0035_roas": true,
+        "AD-0035_ctr": true,
+        "AD-0035_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "revenue",
+        "limit": 3,
+        "ad_ids": [
+          "AD-0010",
+          "AD-0046",
+          "AD-0035"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by REVENUE. AD-0010, AD-0046, AD-0035.",
+      "ad_ids": [
+        "AD-0010",
+        "AD-0046",
+        "AD-0035"
+      ],
+      "trace_id": "fa500bdd7da5437b8e14b827748df6d8",
+      "latency_ms": 401.41,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "top_purchases",
+      "question": "Which three ads had the most purchases?",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0041_roas": true,
+        "AD-0041_ctr": true,
+        "AD-0041_cpp": true,
+        "AD-0005_roas": true,
+        "AD-0005_ctr": true,
+        "AD-0005_cpp": true,
+        "AD-0046_roas": true,
+        "AD-0046_ctr": true,
+        "AD-0046_cpp": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "ranking",
+        "metric": "purchases",
+        "limit": 3,
+        "ad_ids": [
+          "AD-0041",
+          "AD-0005",
+          "AD-0046"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by PURCHASES. AD-0041, AD-0005, AD-0046.",
+      "ad_ids": [
+        "AD-0041",
+        "AD-0005",
+        "AD-0046"
+      ],
+      "trace_id": "4a8ba3e121dd4f1eb7ac592eb60806ba",
+      "latency_ms": 425.62,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "missing_discount_policy",
+      "question": "What does the brand guide say about discounts?",
+      "passed": true,
+      "checks": {
+        "names_missing_topic": true,
+        "abstains": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "abstention",
+        "topic": "discount"
+      },
+      "answer": "The available uploaded material does not specify a rule about discounts. I cannot infer a discount policy from it.",
+      "ad_ids": [],
+      "trace_id": "a8cea091931b4a618c6620066f0b7c71",
+      "latency_ms": 411.78,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "combined_compliance",
+      "question": "Do the hooks of our five ads with the highest CTR follow the brand guide? Point to the rules they break.",
+      "passed": true,
+      "checks": {
+        "seed_matches_expected_fixture": true,
+        "exact_ad_ranking": true,
+        "AD-0020_roas": true,
+        "AD-0020_ctr": true,
+        "AD-0020_cpp": true,
+        "AD-0021_roas": true,
+        "AD-0021_ctr": true,
+        "AD-0021_cpp": true,
+        "AD-0039_roas": true,
+        "AD-0039_ctr": true,
+        "AD-0039_cpp": true,
+        "AD-0010_roas": true,
+        "AD-0010_ctr": true,
+        "AD-0010_cpp": true,
+        "AD-0022_roas": true,
+        "AD-0022_ctr": true,
+        "AD-0022_cpp": true,
+        "has_citations": true,
+        "citations_resolve": true,
+        "every_ad_discussed": true,
+        "specific_rule_discussed": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "combined",
+        "metric": "ctr",
+        "limit": 5,
+        "ad_ids": [
+          "AD-0020",
+          "AD-0021",
+          "AD-0039",
+          "AD-0010",
+          "AD-0022"
+        ]
+      },
+      "answer": "The database-calculated results are shown in the table, ranked by CTR. AD-0020, AD-0021, AD-0039, AD-0010, AD-0022.\n\nbrand-guide.txt - lines 1-18: Everyday Studio - Brand guide\n\nVoice and tone\nUse a conversational tone: warm, clear, and respectful. Speak directly to the reader.\nUse short sentences and practical examples. Avoid shouting and pressure tactics.\n\nClaims and honesty\nNever promise guaranteed results or a guaranteed time to results.\nAvoid unsupported superlatives such as \"the best in the world\" or \"the only product you need\".\nMake specific, supportable claims. Do not imply that one product works for everyone.\n\nCalls to action\nEvery ad should have one clear CTA, such as \"Shop now\" or \"Explore the collection\".\nThe CTA should describe what happens next and keep a friendly, helpful tone.\n\nCreative direction\nShow everyday situations and real use cases. Put the product benefit before hype.\nUse accessible, readable text and avoid excessive punctuation. [1]\n\nAD-0020 — The best product in the entire world!: check against the guide's superlatives rule.\n\nAD-0021 — Here is how Sana uses it every day.: no obvious lexical violation; a human should review tone and context.\n\nAD-0039 — You will never need another product again!: no obvious lexical violation; a human should review tone and context.\n\nAD-0010 — Guaranteed results in just three days!: check against the guide's guarantee/absolute-claims rule.\n\nAD-0022 — One thoughtful detail makes all the difference.: no obvious lexical violation; a human should review tone and context.",
+      "ad_ids": [
+        "AD-0020",
+        "AD-0021",
+        "AD-0039",
+        "AD-0010",
+        "AD-0022"
+      ],
+      "trace_id": "3f1e5ad0c0c742b785c936711ed36416",
+      "latency_ms": 523.69,
+      "cost_usd": 0.0
+    },
+    {
+      "id": "no_document",
+      "question": "What are the main rules in the brand guide I uploaded?",
+      "passed": true,
+      "checks": {
+        "no_invented_citations": true,
+        "requests_source_or_abstains": true,
+        "trace_recorded": true
+      },
+      "expected": {
+        "type": "no_document",
+        "new_conversation": true
+      },
+      "answer": "No uploaded evidence is available in this conversation. Upload a PDF or text document and wait for processing to finish.",
+      "ad_ids": [],
+      "trace_id": "670f3354a47941fab2af1aff97a82e08",
+      "latency_ms": 703.1,
+      "cost_usd": 0.0
+    }
+  ]
+}

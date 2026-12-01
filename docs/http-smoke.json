@@ -1,0 +1,42 @@
+{
+  "provider": "gemini",
+  "conversation_id": "3a8a3d0cdd6342a5a028310a0915c456",
+  "upload_status": "ready",
+  "turns": [
+    {
+      "question": "What are the main rules in the brand guide I uploaded?",
+      "trace_id": "cf5f9775b96d4717ba6f8d22f29dc138",
+      "citations": 1,
+      "ad_ids": [],
+      "input_tokens": 998,
+      "output_tokens": 214,
+      "cost_usd": 0.0005705
+    },
+    {
+      "question": "Which five ads had the best ROAS last month?",
+      "trace_id": "440094568b094773bf85b9ae8ba86edd",
+      "citations": 0,
+      "ad_ids": [
+        "AD-0020",
+        "AD-0019",
+        "AD-0030",
+        "AD-0029",
+        "AD-0024"
+      ],
+      "input_tokens": 2067,
+      "output_tokens": 233,
+      "cost_usd": 0.00086625
+    },
+    {
+      "question": "Of those five, which had the lowest cost per purchase?",
+      "trace_id": "f798c29852004fdfa60a7ef925b64719",
+      "citations": 0,
+      "ad_ids": [
+        "AD-0019"
+      ],
+      "input_tokens": 1639,
+      "output_tokens": 122,
+      "cost_usd": 0.00059275
+    }
+  ]
+}

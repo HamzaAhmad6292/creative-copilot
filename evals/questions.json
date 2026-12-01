@@ -1,0 +1,138 @@
+[
+  {
+    "id": "brand_rules",
+    "question": "What are the main rules in the brand guide I uploaded?",
+    "expected": {
+      "type": "sources",
+      "concepts": [
+        "conversational",
+        "guarantee",
+        "superlative",
+        "call to action"
+      ]
+    }
+  },
+  {
+    "id": "roas_last_month",
+    "question": "Which five ads had the best ROAS last month?",
+    "expected": {
+      "type": "ranking",
+      "metric": "roas",
+      "limit": 5,
+      "start": "2026-11-01",
+      "end": "2026-12-01",
+      "ad_ids": [
+        "AD-0020",
+        "AD-0019",
+        "AD-0030",
+        "AD-0029",
+        "AD-0024"
+      ]
+    }
+  },
+  {
+    "id": "ctr_top_five",
+    "question": "Which five ads have the highest CTR?",
+    "expected": {
+      "type": "ranking",
+      "metric": "ctr",
+      "limit": 5,
+      "ad_ids": [
+        "AD-0020",
+        "AD-0021",
+        "AD-0039",
+        "AD-0010",
+        "AD-0022"
+      ]
+    }
+  },
+  {
+    "id": "followup_cpp",
+    "question": "Of those five, which had the lowest cost per purchase?",
+    "expected": {
+      "type": "ranking",
+      "metric": "cpp",
+      "limit": 1,
+      "ascending": true,
+      "scope": "ctr_top_five",
+      "restart_before": true,
+      "ad_ids": [
+        "AD-0010"
+      ]
+    }
+  },
+  {
+    "id": "top_spend",
+    "question": "Which three ads had the highest spend?",
+    "expected": {
+      "type": "ranking",
+      "metric": "spend",
+      "limit": 3,
+      "ad_ids": [
+        "AD-0009",
+        "AD-0018",
+        "AD-0027"
+      ]
+    }
+  },
+  {
+    "id": "top_revenue",
+    "question": "Which three ads had the highest revenue?",
+    "expected": {
+      "type": "ranking",
+      "metric": "revenue",
+      "limit": 3,
+      "ad_ids": [
+        "AD-0010",
+        "AD-0046",
+        "AD-0035"
+      ]
+    }
+  },
+  {
+    "id": "top_purchases",
+    "question": "Which three ads had the most purchases?",
+    "expected": {
+      "type": "ranking",
+      "metric": "purchases",
+      "limit": 3,
+      "ad_ids": [
+        "AD-0041",
+        "AD-0005",
+        "AD-0046"
+      ]
+    }
+  },
+  {
+    "id": "missing_discount_policy",
+    "question": "What does the brand guide say about discounts?",
+    "expected": {
+      "type": "abstention",
+      "topic": "discount"
+    }
+  },
+  {
+    "id": "combined_compliance",
+    "question": "Do the hooks of our five ads with the highest CTR follow the brand guide? Point to the rules they break.",
+    "expected": {
+      "type": "combined",
+      "metric": "ctr",
+      "limit": 5,
+      "ad_ids": [
+        "AD-0020",
+        "AD-0021",
+        "AD-0039",
+        "AD-0010",
+        "AD-0022"
+      ]
+    }
+  },
+  {
+    "id": "no_document",
+    "question": "What are the main rules in the brand guide I uploaded?",
+    "expected": {
+      "type": "no_document",
+      "new_conversation": true
+    }
+  }
+]
