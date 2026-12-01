@@ -14,5 +14,8 @@ playwright-report/
 *.log
 *.tsbuildinfo
 output/
+.vercel/
 # Keep the supplied recruitment brief local; publish the implementation only.
 AI Engineer Assignment.pdf
+
+.vercel

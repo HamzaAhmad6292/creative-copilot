@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 import logging
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -18,7 +18,7 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=8000)
 
 
-def create_app(settings: Settings | None = None):
+def create_app(settings: Settings | None = None, *, serve_frontend: bool = True):
     settings = settings or Settings.from_env()
 
     @asynccontextmanager
@@ -43,12 +43,15 @@ def create_app(settings: Settings | None = None):
                     except TimeoutError:
                         pass
 
-        task = asyncio.create_task(worker())
+        # Serverless preview processing belongs to the request lifecycle. An
+        # untracked perpetual task may be frozen as soon as an invocation ends.
+        task = None if settings.ephemeral_preview else asyncio.create_task(worker())
         try:
             yield
         finally:
             stop.set()
-            await task
+            if task:
+                await task
             await asyncio.to_thread(agent.close)
 
     app = FastAPI(title="Creative Copilot", version="1.0.0", lifespan=lifespan)
@@ -65,7 +68,9 @@ def create_app(settings: Settings | None = None):
                 "model": settings.gemini_model if settings.provider == "gemini" else "deterministic demo",
                 "configured": settings.provider == "demo" or bool(settings.gemini_api_key),
                 "reference_date": settings.reference_date.isoformat(),
-                "mode": "live" if settings.provider == "gemini" else "demo", "ads": app.state.store.ad_summary()}
+                "mode": "live" if settings.provider == "gemini" else "demo", "ads": app.state.store.ad_summary(),
+                "storage_mode": "ephemeral" if settings.ephemeral_preview else "durable-local",
+                "max_upload_bytes": settings.max_upload_bytes}
 
     @app.get("/api/conversations")
     def conversations():
@@ -97,7 +102,7 @@ def create_app(settings: Settings | None = None):
         return app.state.store.list_uploads(cid)
 
     @app.post("/api/conversations/{cid}/uploads", status_code=202)
-    async def upload(cid: str, file: UploadFile = File(...)):
+    async def upload(cid: str, background_tasks: BackgroundTasks, file: UploadFile = File(...)):
         conversation_or_404(cid)
         filename = file.filename or "upload"
         # Both POSIX and Windows paths are prohibited regardless of host OS.
@@ -110,11 +115,14 @@ def create_app(settings: Settings | None = None):
         finally:
             await file.close()
         if len(content) > settings.max_upload_bytes:
-            raise HTTPException(413, "File exceeds the 10 MB upload limit")
+            raise HTTPException(413, f"File exceeds the {settings.max_upload_bytes / 1024 / 1024:g} MB upload limit")
         if not content:
             raise HTTPException(400, "File is empty")
         try:
-            return await asyncio.to_thread(app.state.store.create_upload, cid, filename, content)
+            result = await asyncio.to_thread(app.state.store.create_upload, cid, filename, content)
+            if settings.ephemeral_preview:
+                background_tasks.add_task(app.state.store.process_next_upload)
+            return result
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from None
 
@@ -140,6 +148,9 @@ def create_app(settings: Settings | None = None):
     @app.get("/api/ads")
     def ads():
         return app.state.store.query_ads(limit=50)
+
+    if not serve_frontend:
+        return app
 
     frontend = ROOT / "frontend" / "dist"
     if (frontend / "assets").is_dir():

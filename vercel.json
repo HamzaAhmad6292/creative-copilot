@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "app:app",
+      "installCommand": "python -m pip install -r requirements.lock",
+      "functions": {
+        "app.py": { "maxDuration": 300 }
+      }
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist",
+      "functions": {
+        "api/proxy.ts": { "maxDuration": 300 }
+      },
+      "bindings": [
+        { "type": "service", "service": "app", "format": "url", "env": "APP_URL" }
+      ]
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "frontend", "path": "/api/proxy" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

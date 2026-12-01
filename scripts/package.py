@@ -5,7 +5,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = {"backend", "frontend", "docs", "evals", "samples", "scripts", "tests", ".github"}
-FILES = {"README.md", ".env.example", ".gitignore", ".dockerignore", "Dockerfile", "compose.yaml", "requirements.txt", "requirements.lock"}
+FILES = {"README.md", ".env.example", ".gitignore", ".dockerignore", ".vercelignore", "vercel.json", "app.py", "Dockerfile", "compose.yaml", "requirements.txt", "requirements.lock"}
 EXCLUDE_PARTS = {"node_modules", "dist", "__pycache__", ".pytest_cache", ".git"}
 
 

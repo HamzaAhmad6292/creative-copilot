@@ -26,6 +26,10 @@ python scripts/start.py --demo
 
 Demo mode executes the same graph, persistence, database tools, document pipeline, UI and tracing, using an explicitly labelled deterministic adapter in place of model calls. It is useful for tests and does **not** establish live model quality.
 
+### Vercel temporary preview
+
+For the proposed Vercel multi-service **temporary preview**, see [Vercel setup](docs/VERCEL.md). That preview uses `/tmp` and can lose conversations/uploads across instances or restarts; it does not replace the durable local run described here.
+
 ### Container alternative
 
 ```sh

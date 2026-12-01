@@ -101,6 +101,22 @@ beforeEach(() => {
   vi.stubGlobal('fetch', fetchMock);
 });
 
+it('discloses ephemeral preview storage and the server-advertised upload limit', async () => {
+  const normal = fetchMock.getMockImplementation()!;
+  fetchMock.mockImplementation(async (input: string, init?: RequestInit) => {
+    if (input === '/api/health') {
+      return response({ provider: 'gemini', model: 'test-model', configured: true, mode: 'live',
+        storage_mode: 'ephemeral', max_upload_bytes: 3 * 1024 * 1024, reference_date: '2026-12-02',
+        ads: { count: 48, spend: 10000, revenue: 62500, purchases: 4, roas: 6.25, ctr: 0.042 } });
+    }
+    return normal(input, init);
+  });
+  render(<App/>);
+  expect(await screen.findByText(/Temporary preview: conversations/)).toBeVisible();
+  expect(screen.getByText(/PDF or TXT.*3 MB/)).toBeInTheDocument();
+  expect(screen.queryByText('Local, persistent storage')).not.toBeInTheDocument();
+});
+
 async function boot() {
   render(<App/>);
   await screen.findByRole('heading', { name: 'What will you create next?' });
